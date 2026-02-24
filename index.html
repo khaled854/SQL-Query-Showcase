@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQL Query Showcase | Khaled Taha</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>SQL Query Showcase</h1>
+
+        <!-- Advanced Level -->
+        <h2 class="section-title">Advanced Logic & Variables</h2>
+        <div class="grid">
+
+            <div class="card">
+                <pre>
+SELECT employee_id, last_name, job_id,&column_name
+FROM   employees
+WHERE  &condition
+ORDER BY &order_column
+</pre>
+            </div>
+
+            <div class="card">
+                <pre>
+SELECT  
+ employee_id, last_name, job_id, &&column_name
+FROM    
+ employees
+ORDER BY &column_name ;
+</pre>
+            </div>
+
+            <div class="card">
+                <pre>
+SET VERIFY ON
+SELECT employee_id, last_name, salary
+FROM 
+  employees
+WHERE  employee_id = &employee_num;
+</pre>
+            </div>
+
+            <div class="card">
+                <pre>
+SELECT last_name, job_id, salary
+FROM 
+  employees
+WHERE  (job_id = 'SA_REP'
+OR     job_id = 'AD_PRES')
+AND    salary > 15000;
+</pre>
+            </div>
+
+        </div>
+
+        <!-- Complex Filtering -->
+        <h2 class="section-title">Complex Filtering</h2>
+        <div class="grid">
+
+            <div class="card">
+                <pre>
+SELECT employee_id, last_name, job_id, salary
+FROM 
+  employees
+WHERE  salary >= 10000
+AND  
+  job_id LIKE '%MAN%' ;
+</pre>
+            </div>
+
+            <div class="card">
+                <pre>
+SELECT employee_id, last_name, job_id, salary
+FROM 
+  employees
+WHERE  salary >= 10000
+OR   
+  job_id LIKE '%MAN%' ;
+</pre>
+            </div>
+
+            <div class="card">
+                <pre>
+SELECT employee_id, last_name, salary, manager_id
+FROM 
+  employees
+WHERE  manager_id IN (100, 101, 201) ;
+</pre>
+            </div>
+
+            <div class="card">
+                <pre>
+SELECT last_name, job_id, salary
+FROM 
+  employees
+WHERE  job_id = 'SA_REP'
+OR     job_id = 'AD_PRES'
+AND    salary > 15000;
+</pre>
+            </div>
+
+        </div>
+
+        <!-- Sorting & Calculations -->
+        <h2 class="section-title">Sorting & Calculations</h2>
+        <div class="grid">
+
+            <div class="card">
+                <pre>
+SELECT employee_id, last_name, salary*12 annsal
+FROM 
+  employees
+ORDER BY annsal ;
+</pre>
+            </div>
+
+            <div class="card">
+                <pre>
+SELECT  
+FROM    
+ last_name, job_id, department_id, hire_date
+ employees
+ORDER BY hire_date DESC ;
+</pre>
+            </div>
+
+            <div class="card">
+                <pre>
+SELECT last_name, salary, salary + 300
+FROM 
+  employees;
+</pre>
+            </div>
+
+            <div class="card">
+                <pre>
+SELECT last_name, salary, 12*salary+100
+FROM 
+  employees;
+</pre>
+            </div>
+
+        </div>
+
+        <!-- Basic Filtering -->
+        <h2 class="section-title">Basic Filtering</h2>
+        <div class="grid">
+
+            <div class="card">
+                <pre>
+SELECT last_name, salary
+FROM 
+  employees
+WHERE  salary <= 3000 ;
+</pre>
+            </div>
+
+            <div class="card">
+                <pre>
+SELECT last_name 
+FROM   employees
+WHERE  hire_date = '17-FEB-96' ;
+</pre>
+            </div>
+
+            <div class="card">
+                <pre>
+SELECT last_name, job_id, department_id
+FROM   employees
+WHERE  last_name = 'Whalen' ;
+</pre>
+            </div>
+
+        </div>
+
+        <!-- Basic Selection -->
+        <h2 class="section-title">Basic Selection</h2>
+        <div class="grid">
+
+            <div class="card">
+                <pre>
+SELECT last_name, job_id, salary, commission_pct
+FROM 
+  employees;
+</pre>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
